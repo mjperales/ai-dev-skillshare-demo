@@ -9,5 +9,6 @@ describe('ArticleCard', () => {
     expect(screen.getByText('Test Title')).toBeInTheDocument()
     expect(screen.getByText('Test Description')).toBeInTheDocument()
     expect(screen.getByText('Test Footer Text')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Read more' })).toBeInTheDocument()
   })
 })

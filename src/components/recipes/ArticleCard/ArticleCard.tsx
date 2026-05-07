@@ -1,6 +1,8 @@
 import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'
-import { ArticleCardRecipeProps } from './ArticleCard.types'
+import { Button } from '@/components/ui/button'
+
+import type { ArticleCardRecipeProps } from './ArticleCard.types'
 
 export const ArticleCard = ({ title, description, footerText }: ArticleCardRecipeProps) => {
   return (
@@ -10,6 +12,7 @@ export const ArticleCard = ({ title, description, footerText }: ArticleCardRecip
       </CardHeader>
       <CardContent>
         <CardDescription>{description}</CardDescription>
+        <Button className="w-full mt-2" variant="outline">Read more</Button>
       </CardContent>
       {footerText && (
         <CardFooter>
