@@ -42,7 +42,7 @@ npm run storybook          # Visual unchanged (if UI)
 
 - [ ] Update JSDoc comments if API changed
 - [ ] Update Storybook story names if needed
-- [ ] Update AGENTS.md if patterns changed
+- [ ] Update docs/conventions.md if coding standards changed
 - [ ] No updates needed to external docs
 
 ## Final Verification

@@ -253,13 +253,9 @@ export { ComponentName } from './ComponentName'
 export type { ComponentNameProps } from './ComponentName.types'
 ```
 
-## Pre-commit Checklist
+## Verification
 
-```bash
-npm run lint       # Fix any errors
-npm test           # All tests passing
-npm run storybook  # Verify visually
-```
+Before marking any work complete, see [docs/verification.md](docs/verification.md).
 
 ## Quick Reference
 

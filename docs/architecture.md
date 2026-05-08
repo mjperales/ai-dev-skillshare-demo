@@ -78,12 +78,10 @@ Why this pattern?
 - Some: Integration tests (Vitest)
 - Minimal: E2E tests (Playwright, future)
 
-**Key principle:** Test from user's perspective
-- Use `getByRole` queries (accessibility-first)
-- Test behavior, not implementation
-- Comprehensive but not redundant
+**Key principle:** Test from user's perspective — behavior, not implementation.
 
-See: `docs/checklists/` for testing workflows
+See [docs/conventions.md](docs/conventions.md) for query priority and test standards.
+See [docs/checklists/](docs/checklists/) for testing workflows.
 
 ## Development Commands
 

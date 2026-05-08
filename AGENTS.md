@@ -16,44 +16,15 @@ A Next.js 16 + TypeScript + Storybook component library structured as a **design
 
 **Think of recipes as:** Reusable building blocks that will be imported and used by multiple applications.
 
+**Full context:** See [docs/architecture.md](docs/architecture.md)
+
 ## Core Principles
 
 1. **Recipes are stateless**: No internal state management, all state via props
 2. **No business logic**: Components are generic, application-agnostic building blocks
-3. **Accessibility-first**: Use semantic HTML and `getByRole` queries
-4. **Single source of truth**: JSDocs in `.types.ts` files document props
-5. **Test behavior, not implementation**: Focus on user interactions
-6. **Semantic HTML over divs**: Use `<article>`, `<section>`, `<nav>`, `<header>`
-7. **Comprehensive but not redundant**: Every test and doc must have clear purpose
-
-## Repository Context
-
-**Tech Stack:**
-- Framework: Next.js 16.2.5 (App Router)
-- Language: TypeScript 5
-- Styling: Tailwind CSS 4 + CVA
-- Components: Radix UI + shadcn/ui
-- Testing: Vitest + Testing Library + Playwright
-- Documentation: Storybook 10.3.6
-
-**Project Structure:**
-```
-src/
-├── app/                 # Next.js pages
-├── components/
-│   ├── ui/              # shadcn/ui base (don't modify)
-│   └── recipes/         # Custom components (build here)
-├── lib/                 # Utilities (cn, etc.)
-└── stories/             # Storybook examples
-```
-
-**Development Workflow:**
-```bash
-npm run dev              # Next.js at :3000
-npm run storybook        # Storybook at :6006
-npm test                 # Vitest watch mode
-npm run lint             # ESLint check
-```
+3. **Accessibility-first**: Design commitment at every layer — HTML, tests, and Storybook
+4. **Single source of truth**: JSDocs in `.types.ts` files are the canonical prop documentation
+5. **Comprehensive but not redundant**: Every test and doc must have clear purpose
 
 ## Agent Responsibilities
 
@@ -72,6 +43,7 @@ npm run lint             # ESLint check
 | Refactor code | [docs/checklists/refactor.md](docs/checklists/refactor.md) | [docs/conventions.md](docs/conventions.md) |
 | Understand architecture | [docs/architecture.md](docs/architecture.md) | - |
 | Learn coding standards | [docs/conventions.md](docs/conventions.md) | - |
+| Verification requirements | [docs/verification.md](docs/verification.md) | - |
 
 **Reference Implementation:** `src/components/recipes/ArticleCard/` (complete example following all conventions)
 
@@ -93,40 +65,18 @@ npm run lint             # ESLint check
 - Modify `src/components/ui/` components (shadcn managed)
 - Add state management to recipes (all state via props)
 - Add business logic or application-specific behavior
-- Use `getByClassName` queries
-- Inline types (always in `.types.ts` files)
-- Add `argTypes` in Storybook stories
-- Use generic `<div>` when semantic HTML exists
 
-**Always:**
-- Keep recipes stateless and composable
-- Add JSDoc comments for all props in `.types.ts` files
-- Use `getByRole` queries first
-- Export through `index.ts`
-- Use `@/` import alias
-- Run verification commands before marking complete
-
-## Default Verifications
-
-Pre-commit checks that must always pass:
-
-```bash
-npm run lint       # Must be clean
-npm test           # All tests passing
-npm run storybook  # Visual + a11y check
-```
+**Full coding rules:** See [docs/conventions.md](docs/conventions.md)
 
 ## Scope Boundaries
 
-**UI Components** (`src/components/ui/`):
-- Source: shadcn/ui CLI
-- DO NOT modify directly
-- Add new: `npx shadcn@latest add [name]`
+**UI Components** (`src/components/ui/`): shadcn/ui managed — add via `npx shadcn@latest add [name]`, never modify directly.
 
-**Recipe Components** (`src/components/recipes/`):
-- Source: Custom-built
-- Freely modify and extend
-- Must follow all conventions in [docs/conventions.md](docs/conventions.md)
+**Recipe Components** (`src/components/recipes/`): custom-built — freely modify and extend following [docs/conventions.md](docs/conventions.md).
+
+## Default Verifications
+
+All tasks must pass verification before marking complete. See [docs/verification.md](docs/verification.md).
 
 ## Change Discipline
 
@@ -134,7 +84,7 @@ npm run storybook  # Visual + a11y check
 1. Read the relevant checklist before starting (see Agent Responsibilities table)
 2. Follow the conventions in [docs/conventions.md](docs/conventions.md)
 3. Reference `ArticleCard` implementation for patterns
-4. Run all verification commands
+4. Run all verification commands per [docs/verification.md](docs/verification.md)
 5. Ensure all checks pass before marking complete
 
 **For documentation changes:**

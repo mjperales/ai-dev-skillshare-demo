@@ -19,6 +19,7 @@ This branch includes minimal, maintainable docs designed for AI agents:
 | -------------------------------------------------------------- | ------------------------------------ | --------- |
 | **[AGENTS.md](AGENTS.md)**                                     | High-level guide & responsibility map | ~20 sec   |
 | **[docs/conventions.md](docs/conventions.md)**                 | Detailed coding standards            | ~45 sec   |
+| **[docs/verification.md](docs/verification.md)**               | Verification commands & pass criteria | ~15 sec   |
 | **[docs/architecture.md](docs/architecture.md)**               | System overview and design decisions | ~60 sec   |
 | **[docs/checklists/feature.md](docs/checklists/feature.md)**   | Add new components workflow          | ~30 sec   |
 | **[docs/checklists/bug-fix.md](docs/checklists/bug-fix.md)**   | Fix bugs workflow                    | ~25 sec   |
@@ -105,7 +106,7 @@ See `src/components/recipes/ArticleCard/` for reference implementation.
 - Use `@/` alias for all src imports
 - Export through `index.ts`
 
-**Full details**: See [AGENTS.md](AGENTS.md)
+**Full details**: See [docs/conventions.md](docs/conventions.md)
 
 ## Adding Components
 
