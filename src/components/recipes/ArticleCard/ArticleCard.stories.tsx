@@ -1,12 +1,30 @@
-import React from 'react'
-import { ArticleCard } from './ArticleCard'
-import { Meta } from '@storybook/nextjs-vite'
+import { ArticleCard } from './ArticleCard';
 
-const meta = {
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+
+const meta: Meta<typeof ArticleCard> = {
   title: 'Recipes/ArticleCard',
   component: ArticleCard,
-} satisfies Meta<typeof ArticleCard>
+  args: {
+    title: 'How to make the perfect cup of coffee',
+    description:
+      'Discover the secrets to brewing the perfect cup of coffee with our comprehensive guide. From selecting the right beans to mastering the brewing techniques, we cover everything you need to know to elevate your coffee experience.',
+    footerText: 'Published on September 15, 2024',
+    buttonConfig: {
+      label: 'Read more',
+      // eslint-disable-next-line no-console
+      onClick: () => console.log('Button clicked!'),
+    },
+    imageConfig: {
+      alt: 'A cup of coffee',
+      src: 'https://placehold.co/400',
+      height: 400,
+      width: 400,
+    },
+  },
+};
 
-export default meta
+export default meta;
 
-export const Default = () => <ArticleCard title="Test Title" description="[Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.]" footerText="Test Footer Text" />
+type Story = StoryObj<typeof ArticleCard>;
+export const Preview: Story = {};

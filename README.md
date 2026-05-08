@@ -5,6 +5,7 @@ Next.js + Storybook demo showing the impact of well-structured documentation on 
 ## Purpose
 
 This repository demonstrates the difference between:
+
 - 🚫 **`main` branch** - Minimal documentation (unclear context)
 - ✅ **`01-agentic-instructions` branch** - Comprehensive, scannable instructions
 
@@ -14,13 +15,13 @@ Better documentation = more effective AI assistance.
 
 This branch includes minimal, maintainable docs designed for AI agents:
 
-| File | Purpose | Scan Time |
-|------|---------|-----------|
-| **[AGENTS.md](AGENTS.md)** | Direct coding conventions and rules | ~15 sec |
-| **[docs/architecture.md](docs/architecture.md)** | System overview and design decisions | ~60 sec |
-| **[docs/checklists/feature.md](docs/checklists/feature.md)** | Add new components workflow | ~30 sec |
-| **[docs/checklists/bug-fix.md](docs/checklists/bug-fix.md)** | Fix bugs workflow | ~25 sec |
-| **[docs/checklists/refactor.md](docs/checklists/refactor.md)** | Improve code workflow | ~30 sec |
+| File                                                           | Purpose                              | Scan Time |
+| -------------------------------------------------------------- | ------------------------------------ | --------- |
+| **[AGENTS.md](AGENTS.md)**                                     | Direct coding conventions and rules  | ~15 sec   |
+| **[docs/architecture.md](docs/architecture.md)**               | System overview and design decisions | ~60 sec   |
+| **[docs/checklists/feature.md](docs/checklists/feature.md)**   | Add new components workflow          | ~30 sec   |
+| **[docs/checklists/bug-fix.md](docs/checklists/bug-fix.md)**   | Fix bugs workflow                    | ~25 sec   |
+| **[docs/checklists/refactor.md](docs/checklists/refactor.md)** | Improve code workflow                | ~30 sec   |
 
 **For AI Assistants**: Read AGENTS.md first, then reference architecture.md and checklists as needed.
 
@@ -82,20 +83,24 @@ See `src/components/recipes/ArticleCard/` for reference implementation.
 ## Key Conventions
 
 **Testing**
+
 - Always use `getByRole` queries (accessibility-first)
 - Test user behavior, not implementation
 - Comprehensive but not redundant
 
 **TypeScript**
+
 - Types in separate `.types.ts` files
 - Never inline types
 
 **Styling**
+
 - Semantic HTML (`<article>`, `<section>`, not `<div>`)
 - CVA for variants, `cn()` for conditionals
 - Tailwind utility classes only
 
 **Imports**
+
 - Use `@/` alias for all src imports
 - Export through `index.ts`
 
@@ -104,11 +109,13 @@ See `src/components/recipes/ArticleCard/` for reference implementation.
 ## Adding Components
 
 **shadcn/ui components:**
+
 ```bash
 npx shadcn@latest add [component-name]
 ```
 
 **Custom components:**
+
 1. Create folder in `src/components/recipes/`
 2. Follow 5-file pattern above
 3. See [docs/checklists/feature.md](docs/checklists/feature.md)
@@ -124,6 +131,7 @@ git checkout 01-agentic-instructions
 ```
 
 Ask an AI to create the same component on both branches and compare:
+
 - Number of questions asked
 - Files created
 - Code quality (tests, types, accessibility)
