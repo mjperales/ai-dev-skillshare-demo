@@ -1,290 +1,128 @@
 # AI Agent Instructions
 
-This file provides direct instructions for AI assistants working in this codebase.
+Direct coding conventions for this Next.js 16 + TypeScript + Storybook + Vitest project.
 
-## Project Overview
+## Component Structure (REQUIRED)
 
-Next.js 16 application with TypeScript, Tailwind CSS, Storybook, and Vitest. We build accessible, well-tested UI components using shadcn/ui and Radix UI primitives.
-
-## Component Structure Pattern
-
-Every component must follow this exact structure:
+Every recipe component must follow this exact structure:
 
 ```
-src/components/[ui|recipes]/ComponentName/
-├── ComponentName.tsx           # Component implementation
-├── ComponentName.types.ts      # TypeScript interfaces and types
-├── ComponentName.test.tsx      # Vitest tests
-├── ComponentName.stories.tsx   # Storybook stories
-└── index.ts                    # Export statement
+src/components/recipes/ComponentName/
+├── ComponentName.tsx
+├── ComponentName.types.ts
+├── ComponentName.test.tsx
+├── ComponentName.stories.tsx
+└── index.ts
 ```
 
-### Component Categories
+**Component locations:**
+- `src/components/ui/` - shadcn/ui base components (DO NOT modify, add via `npx shadcn@latest add [name]`)
+- `src/components/recipes/` - Custom components (BUILD HERE)
 
-- **`src/components/ui/`** - Base shadcn/ui components. DO NOT modify these directly. Add new ones using `npx shadcn@latest add [component-name]`
-- **`src/components/recipes/`** - Custom composite components built from UI components. This is where you create new components.
+## Testing (NON-NEGOTIABLE)
 
-## Testing Requirements
+**Query priority:**
+1. `getByRole` (ALWAYS use first)
+2. `getByLabelText` (forms)
+3. `getByText` (last resort)
+4. ❌ Never use `getByTestId` or `getByClassName`
 
-### Always Use Accessibility-First Queries
+**What to test:**
+- Default rendering with required props
+- User interactions (clicks, typing)
+- Conditional rendering (optional props, states)
+- Accessibility via role queries
 
-**✅ DO**: Use `getByRole` as your first choice
+**What NOT to test:**
+- Implementation details (state, methods)
+- Library code (Radix UI, shadcn)
+- Redundant assertions
+
+**Verify tests:**
+```bash
+npm test ComponentName     # Run specific component tests
+npm run test:coverage      # Check coverage
+```
+
+## TypeScript
+
+**Types must be in separate `.types.ts` files:**
 ```typescript
-screen.getByRole('button', { name: 'Submit' })
-screen.getByRole('heading', { name: 'Welcome' })
-screen.getByRole('textbox', { name: 'Email' })
-```
-
-**❌ DON'T**: Use `getByTestId` or `getByClassName` unless absolutely necessary
-
-### Test User Behavior, Not Implementation
-
-**✅ DO**: Test what users see and do
-```typescript
-it('should submit form when user clicks submit button', () => {
-  render(<ContactForm />)
-  const submitButton = screen.getByRole('button', { name: 'Submit' })
-  fireEvent.click(submitButton)
-  expect(screen.getByText('Form submitted')).toBeInTheDocument()
-})
-```
-
-**❌ DON'T**: Test internal state or implementation details
-```typescript
-// Bad - testing implementation details
-expect(component.state.isSubmitting).toBe(true)
-```
-
-### Comprehensive But Not Redundant
-
-Write tests that cover:
-1. **Default rendering** - Component renders with required props
-2. **User interactions** - Clicks, typing, form submission
-3. **Conditional rendering** - Optional props, error states
-4. **Accessibility** - Screen readers can use the component
-
-**❌ DON'T**: Write multiple tests that assert the same behavior
-**❌ DON'T**: Test library code (e.g., testing that Radix UI works)
-
-### Test Examples
-
-```typescript
-describe('ArticleCard', () => {
-  it('should render with all content', () => {
-    render(<ArticleCard title="Title" description="Desc" footerText="Footer" />)
-    expect(screen.getByText('Title')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Read more' })).toBeInTheDocument()
-  })
-
-  it('should render without optional footer', () => {
-    render(<ArticleCard title="Title" description="Desc" />)
-    expect(screen.queryByText('Footer')).not.toBeInTheDocument()
-  })
-})
-```
-
-## TypeScript Conventions
-
-### Always Separate Types
-
-**✅ DO**: Define types in `ComponentName.types.ts`
-```typescript
-// ArticleCard.types.ts
-export interface ArticleCardRecipeProps {
+// ComponentName.types.ts
+export interface ComponentNameProps {
   title: string
-  description: string
-  footerText?: string
+  description?: string
 }
 ```
 
-**❌ DON'T**: Define types inline in component files
-```typescript
-// ArticleCard.tsx - Bad!
-export const ArticleCard = ({ title }: { title: string }) => { }
-```
-
-### Type Naming Convention
-
-- Component props: `ComponentNameProps` or `ComponentNameRecipeProps`
-- Events/callbacks: `ComponentNameEvents`
+**Naming:**
+- Props: `ComponentNameProps` or `ComponentNameRecipeProps`
+- Events: `ComponentNameEvents`
 - Variants: `ComponentNameVariants`
 
-## Styling Guidelines
+## Styling
 
-### Use Semantic HTML First
+**Semantic HTML (required):**
+- Use `<article>`, `<section>`, `<nav>`, `<header>` not `<div>`
 
-**✅ DO**: Choose semantic elements
-```typescript
-<article>
-  <header>
-    <h2>Title</h2>
-  </header>
-  <section>Content</section>
-</article>
-```
+**Class handling:**
+- Variants: Use CVA (`class-variance-authority`)
+- Conditionals: Use `cn()` from `@/lib/utils`
+- Icons: Lucide React only
 
-**❌ DON'T**: Use divs for everything
-```typescript
-<div>
-  <div>Title</div>
-  <div>Content</div>
-</div>
-```
-
-### Use CVA for Variants
-
-**✅ DO**: Use `class-variance-authority` for component variants
-```typescript
-import { cva } from 'class-variance-authority'
-
-const buttonVariants = cva('base-classes', {
-  variants: {
-    variant: {
-      default: 'bg-primary',
-      outline: 'border border-input'
-    }
-  }
-})
-```
-
-**❌ DON'T**: Use inline conditional classes
-```typescript
-className={isOutline ? 'border border-input' : 'bg-primary'}
-```
-
-### Use cn() for Conditional Classes
-
-**✅ DO**: Use the `cn()` utility from `@/lib/utils`
+**Example:**
 ```typescript
 import { cn } from '@/lib/utils'
-
-<div className={cn('base-class', isActive && 'active-class', className)} />
+<div className={cn('base', isActive && 'active', className)} />
 ```
 
-### Icons
+## Imports
 
-**✅ DO**: Use Lucide React icons
+**Always use `@/` alias:**
 ```typescript
-import { ChevronRight } from 'lucide-react'
-<ChevronRight className="h-4 w-4" />
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 ```
 
-**❌ DON'T**: Use emoji or other icon libraries
+**Always export through `index.ts`:**
+```typescript
+export { ComponentName } from './ComponentName'
+export type { ComponentNameProps } from './ComponentName.types'
+```
 
-## Storybook Requirements
+## Storybook
 
-Every visual component must have a Storybook story with at minimum:
+**Required stories:**
+- Default state
+- All variants (if applicable)
+- Edge cases (long text, empty states)
 
-1. **Default state** - Standard usage
-2. **All variants** - If component has variants
-3. **Edge cases** - Empty states, long text, etc.
-
-**✅ DO**: Use `args` pattern
+**Use `args` pattern (required):**
 ```typescript
 export const Default: Story = {
-  args: {
-    title: 'Article Title',
-    description: 'Article description'
-  }
+  args: { title: 'Title', description: 'Description' }
 }
 ```
 
-**❌ DON'T**: Hardcode props
-```typescript
-// Bad
-export const Default = () => <ArticleCard title="Title" description="Desc" />
+**Verify stories:**
+```bash
+npm run storybook          # Launch at localhost:6006
 ```
 
-## Import Conventions
+Check Accessibility tab in Storybook for violations.
 
-### Use Path Alias
-
-**✅ DO**: Use `@/` for src imports
-```typescript
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-```
-
-**❌ DON'T**: Use relative imports
-```typescript
-import { Button } from '../../../components/ui/button'
-```
-
-### Export Through index.ts
-
-**✅ DO**: Create clean public API
-```typescript
-// index.ts
-export { ArticleCard } from './ArticleCard'
-export type { ArticleCardRecipeProps } from './ArticleCard.types'
-
-// Usage elsewhere
-import { ArticleCard } from '@/components/recipes/ArticleCard'
-```
-
-## Code Quality
-
-### Run Before Committing
+## Pre-commit Checklist
 
 ```bash
-npm run lint        # Check linting
-npm test           # Run tests
-npm run storybook  # Visual verification
+npm run lint               # Fix any errors
+npm test                   # All tests passing
+npm run storybook          # Verify visually
 ```
 
-### Accessibility Checklist
+## Quick Reference
 
-- Use semantic HTML elements
-- Include proper ARIA labels where needed
-- Ensure keyboard navigation works
-- Test with screen reader queries (`getByRole`)
-- Check Storybook a11y addon
+**See:** `src/components/recipes/ArticleCard/` for complete example
 
-## Common Patterns
-
-### Creating a New Recipe Component
-
-1. Create folder: `src/components/recipes/ComponentName/`
-2. Create files: `ComponentName.tsx`, `ComponentName.types.ts`, `ComponentName.test.tsx`, `ComponentName.stories.tsx`, `index.ts`
-3. Build component using UI components from `src/components/ui/`
-4. Write comprehensive tests using `getByRole`
-5. Create Storybook stories for all states
-6. Verify accessibility in Storybook
-7. Export through `index.ts`
-
-### Using UI Components
-
-```typescript
-// Import shadcn/ui components
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-
-// Compose into recipes
-export const ArticleCard = ({ title, description }: Props) => (
-  <Card>
-    <CardHeader>
-      <h2>{title}</h2>
-    </CardHeader>
-    <CardContent>
-      <p>{description}</p>
-      <Button>Read more</Button>
-    </CardContent>
-  </Card>
-)
-```
-
-## Questions to Ask
-
-If you're unsure about a task, ask:
-
-1. Should this be in `ui/` or `recipes/`? (Recipes = custom, UI = shadcn only)
-2. What variants does this component need?
-3. What are all the user interactions to test?
-4. What accessibility concerns exist?
-5. Does this need responsive behavior?
-
-## References
-
-- See `src/components/recipes/ArticleCard/` for a complete example
-- Review `docs/architecture.md` for system overview
-- Check `docs/checklists/feature.md` for step-by-step workflow
+**More details:**
+- System architecture: `docs/architecture.md`
+- Step-by-step workflow: `docs/checklists/feature.md`
