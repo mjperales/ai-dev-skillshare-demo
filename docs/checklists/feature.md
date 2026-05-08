@@ -20,24 +20,22 @@ Create in `src/components/recipes/ComponentName/`:
 
 ## Implement Component
 
-- [ ] Import types from `.types.ts` (never inline)
-- [ ] Use semantic HTML (`<article>`, `<section>`, not `<div>`)
-- [ ] Use `@/` imports for all src files
-- [ ] Use CVA for variants, `cn()` for conditional classes
+Follow [docs/conventions.md](../conventions.md) for structure, styling, and import standards.
+
+- [ ] Import types from `.types.ts`
 - [ ] Export through `index.ts`
 
 ## Write Tests
 
-- [ ] Use `getByRole` queries (NEVER `getByTestId`)
-- [ ] Test: default render, optional props, user interactions, accessibility
-- [ ] One test per behavior (no redundant tests)
+Follow [docs/conventions.md](../conventions.md) for query priorities and what to test.
+
 - [ ] Run: `npm test ComponentName`
 - [ ] Verify all tests pass
 
 ## Create Stories
 
-- [ ] Use `args` pattern (never hardcode props)
-- [ ] Do NOT add `argTypes` (documentation comes from JSDocs in `.types.ts`)
+Follow [docs/conventions.md](../conventions.md) for story structure and args pattern.
+
 - [ ] Create stories: Default, all variants, edge cases
 - [ ] Run: `npm run storybook`
 - [ ] Verify prop descriptions appear in Storybook Controls panel
