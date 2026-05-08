@@ -10,6 +10,16 @@ This repository serves as a demonstration project for an AI Dev Skillshare prese
 
 The better your documentation, the more effectively AI assistants can understand and work with your codebase.
 
+## Documentation Structure
+
+This branch includes comprehensive documentation to guide AI assistants:
+
+- **[AGENTS.md](AGENTS.md)** - Direct instructions for AI agents working in this codebase. Contains specific coding conventions, testing requirements, and patterns to follow.
+- **[docs/architecture.md](docs/architecture.md)** - System overview, tech stack details, and architectural decisions. Helps AI understand the big picture.
+- **[docs/checklists/feature.md](docs/checklists/feature.md)** - Step-by-step checklist for adding new features and components. Ensures consistent workflow.
+
+**For AI Assistants**: Read these files before making changes to understand the project structure and conventions.
+
 ## Tech Stack
 
 - **Framework**: [Next.js 16.2.5](https://nextjs.org) with App Router
