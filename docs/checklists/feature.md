@@ -13,6 +13,7 @@ Use when adding a new component or feature.
 Create in `src/components/recipes/ComponentName/`:
 - [ ] `ComponentName.tsx`
 - [ ] `ComponentName.types.ts`
+- [ ] Add JSDoc comments for all props in `ComponentName.types.ts`
 - [ ] `ComponentName.test.tsx`
 - [ ] `ComponentName.stories.tsx`
 - [ ] `index.ts`
@@ -36,8 +37,10 @@ Create in `src/components/recipes/ComponentName/`:
 ## Create Stories
 
 - [ ] Use `args` pattern (never hardcode props)
+- [ ] Do NOT add `argTypes` (documentation comes from JSDocs in `.types.ts`)
 - [ ] Create stories: Default, all variants, edge cases
 - [ ] Run: `npm run storybook`
+- [ ] Verify prop descriptions appear in Storybook Controls panel
 - [ ] Check Accessibility tab for violations
 
 ## Verification

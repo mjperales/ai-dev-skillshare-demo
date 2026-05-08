@@ -17,13 +17,14 @@ This branch includes minimal, maintainable docs designed for AI agents:
 
 | File                                                           | Purpose                              | Scan Time |
 | -------------------------------------------------------------- | ------------------------------------ | --------- |
-| **[AGENTS.md](AGENTS.md)**                                     | Direct coding conventions and rules  | ~15 sec   |
+| **[AGENTS.md](AGENTS.md)**                                     | High-level guide & responsibility map | ~20 sec   |
+| **[docs/conventions.md](docs/conventions.md)**                 | Detailed coding standards            | ~45 sec   |
 | **[docs/architecture.md](docs/architecture.md)**               | System overview and design decisions | ~60 sec   |
 | **[docs/checklists/feature.md](docs/checklists/feature.md)**   | Add new components workflow          | ~30 sec   |
 | **[docs/checklists/bug-fix.md](docs/checklists/bug-fix.md)**   | Fix bugs workflow                    | ~25 sec   |
 | **[docs/checklists/refactor.md](docs/checklists/refactor.md)** | Improve code workflow                | ~30 sec   |
 
-**For AI Assistants**: Read AGENTS.md first, then reference architecture.md and checklists as needed.
+**For AI Assistants**: Read AGENTS.md first for strategic guidance, then reference conventions.md, architecture.md, and checklists as needed.
 
 ## Quick Start
 
