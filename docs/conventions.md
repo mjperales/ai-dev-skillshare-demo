@@ -140,6 +140,40 @@ Use semantic elements, not generic divs:
 </div>
 ```
 
+### CTA Groups
+
+When a recipe contains multiple CTAs (buttons or links), wrap them based on count:
+
+- **3 or more CTAs**: wrap in `<ul>` with an `aria-label` prop (default: `"actions"`)
+- **Fewer than 3 CTAs**: wrap in a plain `<div>`
+
+The `aria-label` must be an explicit prop with a default value — never hardcoded.
+
+The `<ul>` must be visually unstyled so layout is identical regardless of CTA count. Apply `list-none p-0 m-0` on the `<ul>` and `list-none` on each `<li>` to strip browser defaults.
+
+```typescript
+// ✅ 3+ CTAs — semantic list, labelled for screen readers, visually unstyled
+type MyRecipeProps = {
+  /**
+   * Accessible label for the actions group
+   * @default "actions"
+   */
+  actionsLabel?: string
+}
+
+<ul aria-label={actionsLabel} className="list-none p-0 m-0">
+  <li className="list-none"><Button>Save</Button></li>
+  <li className="list-none"><Button>Share</Button></li>
+  <li className="list-none"><Button>Delete</Button></li>
+</ul>
+
+// ✅ Fewer than 3 CTAs — plain wrapper
+<div>
+  <Button>Read more</Button>
+  <Button>Save</Button>
+</div>
+```
+
 ### Class Handling
 
 - **Variants**: Use CVA (`class-variance-authority`)
